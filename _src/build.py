@@ -61,15 +61,75 @@ APPS = {
             'a': '#FF8FB8', 'a2': '#7EC8FF', 'ios': None, 'play': None, 'guides': ('party', 'vote', 'far'), 'category': 'LifestyleApplication', 'web': True},
     'is': {'name': 'WeddingInvite', 'repo': 'WeddingInvite', 'path': 'WeddingInvite/', 'icon': 'weddinginvite.png', 'cls': 'ico-is',
            'a': '#b9a77a', 'a2': '#a8a9ad', 'ios': None, 'play': None, 'guides': ('make', 'engage', 'rsvp'), 'category': 'LifestyleApplication'},
-    # Sence: henüz yayında değil ('soon'). Kart yalnız TR/EN sitesine gider, iki mağaza da "Yakında" (ana sitenin "soon" metni);
-    # 33 dile ayrı metin yok: kartın tek satırı Sence sitesinin kendi dilinden (TR, diğer bütün diller EN). JSON-LD'ye girmez.
+    # Sence: henüz yayında değil ('soon'). Kart sitenin o dildeki sayfasına gider, iki mağaza da "Yakında" (ana sitenin "soon" metni);
+    # Sitesi olmayan dillerde akraba dil (NEAR), o da yoksa İngilizce. JSON-LD'ye girmez.
     'sc': {'name': 'Sence', 'repo': 'Sence', 'path': 'Sence/', 'icon': 'sence.png', 'cls': 'ico-sence', 'a': '#22d3ee', 'a2': '#a78bfa',
            'ios': None, 'play': None, 'category': 'SocialNetworkingApplication', 'soon': True,
-           # Kartın üç satırı Sence sayfasının bölümlerine gider (adlar o bölümlerin kendi başlıkları)
-           'guides': (('sekiller', {'tr': 'Üç şekilde sor', 'en': 'Three ways to ask'}),
-                      ('nasil', {'tr': 'Nasıl çalışır?', 'en': 'How it works'}),
-                      ('guven', {'tr': 'Rahatça sor', 'en': 'Ask freely'})),
-           'tag': {'tr': 'Kararsız mısın? Herkes oylasın', 'en': 'Ask it. The crowd votes.'}},
+           # Kartın üç satırı Sence sayfasının bölümlerine gider; metinler Sence sitesinin o dildeki kendi başlıkları
+           'guides': (('sekiller', {'tr': 'Üç şekilde sor',
+                                   'en': 'Three ways to ask',
+                                   'de': 'Drei Arten zu fragen',
+                                   'fr': 'Trois façons de demander',
+                                   'it': 'Tre modi per chiedere',
+                                   'nl': 'Drie manieren om iets te vragen',
+                                   'pl': 'Trzy sposoby na pytanie',
+                                   'es': 'Tres formas de preguntar',
+                                   'pt': 'Três jeitos de perguntar',
+                                   'ru': 'Три способа спросить',
+                                   'ar': 'ثلاث طرق للسؤال',
+                                   'ja': '3つの質問形式',
+                                   'ko': '질문하는 세 가지 방법',
+                                   'zh-Hans': '三种提问方式',
+                                   'hi': 'पूछने के तीन तरीके',
+                                   'id': 'Tiga cara bertanya'}),
+                      ('nasil', {'tr': 'Nasıl çalışır?',
+                                'en': 'How it works',
+                                'de': 'So funktioniert’s',
+                                'fr': 'Comment ça marche',
+                                'it': 'Come funziona',
+                                'nl': 'Zo werkt het',
+                                'pl': 'Jak to działa',
+                                'es': 'Cómo funciona',
+                                'pt': 'Como funciona',
+                                'ru': 'Как это работает',
+                                'ar': 'كيف يعمل',
+                                'ja': '使い方',
+                                'ko': '사용 방법',
+                                'zh-Hans': '使用方法',
+                                'hi': 'कैसे काम करता है',
+                                'id': 'Cara kerja'}),
+                      ('guven', {'tr': 'Rahatça sor',
+                                'en': 'Ask freely',
+                                'de': 'Frag ganz entspannt',
+                                'fr': 'Demande librement',
+                                'it': 'Chiedi pure',
+                                'nl': 'Vraag maar raak',
+                                'pl': 'Pytaj bez skrępowania',
+                                'es': 'Pregunta con tranquilidad',
+                                'pt': 'Pergunte à vontade',
+                                'ru': 'Спрашивай свободно',
+                                'ar': 'اسأل بحرية',
+                                'ja': '気軽に聞いてみよう',
+                                'ko': '마음 편히 물어보세요',
+                                'zh-Hans': '放心问吧',
+                                'hi': 'खुलकर पूछो',
+                                'id': 'Bebas bertanya'})),
+           'tag': {'tr': 'Kararsız mısın? Herkes oylasın',
+                   'en': 'Ask it. The crowd votes.',
+                   'de': 'Unschlüssig? Wir nicht.',
+                   'fr': 'Tu hésites ? On décide',
+                   'it': 'Dubbi? Decidiamo noi',
+                   'nl': 'Twijfel je? Wij kiezen',
+                   'pl': 'Dylemat? My wybieramy',
+                   'es': '¿Dudas? La gente decide',
+                   'pt': 'A gente decide por você',
+                   'ru': 'Сомневаешься? Мы решим',
+                   'ar': 'محتار؟ القرار علينا',
+                   'ja': '迷ったら、みんなにおまかせ',
+                   'ko': '고민되나요? 우리가 정해줄게요',
+                   'zh-Hans': '别纠结，大家帮你定',
+                   'hi': 'उलझन में? हम तय करेंगे',
+                   'id': 'Bingung? Kami pilihkan'}},
     # NamazTogether: arayüzü yalnız Türkçe web sayfası; kart yalnız TR ve EN ana sayfada (ONLY), metinleri burada.
     'nt': {'name': 'NamazTogether', 'repo': 'NamazTogether', 'path': 'NamazTogether/', 'icon': 'namaztogether.png', 'cls': 'ico-nt',
            'a': '#38bdf8', 'a2': '#2dd4bf', 'ios': None, 'play': None, 'category': 'LifestyleApplication',
@@ -165,9 +225,9 @@ def app_links(key, code, S, t=None):
     """(sitedeki dil, ana sayfa, destek, gizlilik, [(rehber adı, adres)]). t: ana sitenin o dildeki metinleri (Nöbet kapsül adları için)"""
     a = APPS[key]
     base = SITE + a['path']
-    if a.get('soon'):   # yayında olmayan uygulama (Sence): yalnız TR ve EN sitesi var
-        c = 'tr' if code == 'tr' else 'en'
-        home = base + sub_dir(c)
+    if a.get('soon'):   # yayında olmayan uygulama (Sence): 16 dilde sitesi var
+        c = sub_code(code, a['tag'])
+        home = base + ('' if c == 'tr' else c + '/')   # Sence klasörleri büyük harfli (zh-Hans/)
         return c, home, None, None, [(n[c], f'{home}#{x}') for x, n in a['guides']]
     if key == 'nt':   # rehber sayfaları Türkçe, satır yazısı ana sayfanın dilinde
         return 'tr', base, None, None, [(n.get(code, n['en']), f'{base}{x}/') for x, n in a['guides']]
@@ -236,7 +296,7 @@ def card(key, i, code, t, S, base):
         target = home + S['pob'][sc]['fx_slug'] + '/' if key == 'pob' else home
         stores = (f'<a data-goatcounter-click="hub/{code.lower()}/open-{key}" class="st" href="{e(target)}"{hl}>'
                   f'<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>{e(a["open"][code] if "open" in a else t[key + "_open"])}</a>')
-    gl_lang = f' lang="{sc}"' if a.get('soon') and sc != code else ''
+    gl_lang = f' lang="{sc}"' if a.get('soon') and sc == 'en' != code else ''
     gl = ''.join(f'<a data-goatcounter-click="hub/{code.lower()}/guide-{key}" href="{e(h)}"{hl}{gl_lang}>{e(n)}</a>' for n, h in guides)
     gl = f'<div class="guides">{gl}</div>' if gl else ''
     # Sade kart: ikon, ad, tek satır, rehber kapsülleri, mağaza/aç düğmesi. Uzun açıklama (*_txt) yalnız JSON-LD'de,
@@ -396,7 +456,7 @@ def build_llms(S):
         'shares one link; everyone marks prayers as prayed or made up (kaza) and sees the group day view, monthly calendar and summary. '
         f'No app, account or password. Turkish. Details: {SITE}NamazTogether/llms.txt',
         f'- [Sence]({SITE}Sence/en/): coming soon to the App Store and Google Play. Ask a question under a nickname and the crowd votes: '
-        'Yes/No, Pick (2–4 options) or Rate (0–10); votes stay private, only the numbers are shown. Turkish and English, 18+. '
+        'Yes/No, Pick (2–4 options) or Rate (0–10); votes stay private, only the numbers are shown. 16 languages, 18+. '
         f'Details: {SITE}Sence/llms.txt',
         '',
         '## Contact',
