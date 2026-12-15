@@ -5,7 +5,7 @@ Kullanım (depo kökünden):  python3 _src/build.py
 
 - Sayfa metinleri: _src/i18n/<dil>.json (yalnızca dosyası olan diller üretilir; kaynak en.json)
 - Uygulama sitelerinin dil listesi, rehber adresleri ve adları kardeş depolardan okunur:
-  ../TurnuVolt, ../NotHesaplayici, ../Kuafix, ../PinkOrBlue, ../WeddingInvite (_src/i18n/*.json). Bu depolar aynı klasörde olmalı.
+  ../TurnuVolt, ../NotHesaplayici, ../Kuafix, ../PinkOrBlue, ../WeddingInvite (_src/i18n/*.json), ../NamazTogether (_src/dil/*.json). Bu depolar aynı klasörde olmalı.
   Bir dil o uygulamanın sitesinde yoksa en yakın akraba dile (NEAR), o da yoksa İngilizce sayfasına bağlanılır.
 - Stil ve kod: assets/style.css, assets/app.js
 .nojekyll olduğu için _src de yayınlanır; içinde gizli bilgi bulunmaz.
@@ -130,22 +130,15 @@ APPS = {
                    'zh-Hans': '别纠结，大家帮你定',
                    'hi': 'उलझन में? हम तय करेंगे',
                    'id': 'Bingung? Kami pilihkan'}},
-    # NamazTogether: arayüzü yalnız Türkçe web sayfası; kart yalnız TR ve EN ana sayfada (ONLY), metinleri burada.
+    # NamazTogether: web uygulaması, bu sitedeki 33 dilin hepsinde; kart ve rehber metinleri ../NamazTogether/_src/dil/<dil>.json
     'nt': {'name': 'NamazTogether', 'repo': 'NamazTogether', 'path': 'NamazTogether/', 'icon': 'namaztogether.png', 'cls': 'ico-nt',
-           'a': '#38bdf8', 'a2': '#2dd4bf', 'ios': None, 'play': None, 'category': 'LifestyleApplication',
-           'guides': (('aile-namaz-takibi', {'tr': 'Ailece namaz takibi', 'en': 'Tracking prayers as a family'}),
-                      ('kaza-namazi-takibi', {'tr': 'Kaza namazı takibi', 'en': 'Missed prayers (qada)'}),
-                      ('namaz-takip-cizelgesi', {'tr': 'Aylık namaz çizelgesi', 'en': 'Monthly prayer chart'})),
-           'tag': {'tr': 'Birlikte namaz takibi', 'en': 'Track daily prayers together (Turkish)'},
-           'open': {'tr': 'Grubunu kur', 'en': 'Open the page'},
-           'txt': {'tr': 'Aileni ve arkadaşlarını tek linkle davet et, beş vakti birlikte işaretleyin; günü, takvimi ve özeti birlikte görün. Uygulama ve üyelik gerekmez.',
-                   'en': 'Invite family and friends with one link and mark the five daily prayers together, with a shared day view, calendar and summary. No app or account. The page is in Turkish.'}},
+           'a': '#38bdf8', 'a2': '#2dd4bf', 'ios': None, 'play': None, 'category': 'LifestyleApplication'},
 }
 ORDER = ('kfx', 'pob', 'tv', 'nh', 'is', 'nf', 'nt', 'sc')
 # Tek dilli (Türkçe) web sayfaları: kart doğrudan sayfayı açar, destek/gizlilik bağlantısı yok
-TR_ONLY = ('nf', 'nt')
+TR_ONLY = ('nf',)
 # PinkOrBlue bu dillerde gösterilmez (doğum öncesi cinsiyet açıklaması Hindistan ve Çin'de yasal olarak kısıtlı)
-HIDE = {'pob': {'hi', 'zh-Hans', 'zh-Hant'}, 'nt': {l[0] for l in LANGS} - {'tr', 'en'}}
+HIDE = {'pob': {'hi', 'zh-Hans', 'zh-Hant'}}
 POB_DOCS = {'tr': ('destek/', 'gizlilik/')}
 STR_KEYS = ['title', 'meta_desc', 'h1_a', 'h1_b', 'lead', 'aria_theme', 'aria_lang', 'soon', 'support', 'privacy',
             'kfx_tag', 'kfx_txt', 'kfx_plat', 'tv_tag', 'tv_txt', 'tv_plat', 'nh_tag', 'nh_txt', 'nh_plat',
@@ -229,8 +222,10 @@ def app_links(key, code, S, t=None):
         c = sub_code(code, a['tag'])
         home = base + ('' if c == 'tr' else c + '/')   # Sence klasörleri büyük harfli (zh-Hans/)
         return c, home, None, None, [(n[c], f'{home}#{x}') for x, n in a['guides']]
-    if key == 'nt':   # rehber sayfaları Türkçe, satır yazısı ana sayfanın dilinde
-        return 'tr', base, None, None, [(n.get(code, n['en']), f'{base}{x}/') for x, n in a['guides']]
+    if key == 'nt':
+        c = sub_code(code, S['nt'])
+        home = base + sub_dir(c)
+        return c, home, None, None, [(r['ad'], f"{home}{r['slug']}/") for r in S['nt'][c]['rehber']]
     if key in TR_ONLY:   # yalnız Türkçe site: kapsül yazısı ana sayfanın dilinde, adres Türkçe rehber
         G = S.get('nf_g', {}).get('tr')
         guides = [((t or {}).get(f'nf_g_{x}') or G[f'{x}_name'], base + G[f'{x}_slug'] + '/') for x in a['guides']] if G else []
@@ -295,16 +290,17 @@ def card(key, i, code, t, S, base):
     else:   # web sitesi: "aç" düğmesi (PinkOrBlue'da parti odası sayfası), kapsüller ayrıca görünür
         target = home + S['pob'][sc]['fx_slug'] + '/' if key == 'pob' else home
         stores = (f'<a data-goatcounter-click="hub/{code.lower()}/open-{key}" class="st" href="{e(target)}"{hl}>'
-                  f'<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>{e(a["open"][code] if "open" in a else t[key + "_open"])}</a>')
+                  f'<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>{e(S["nt"][sc]["kart"]["open"] if key == "nt" else t[key + "_open"])}</a>')
     gl_lang = f' lang="{sc}"' if a.get('soon') and sc == 'en' != code else ''
     gl = ''.join(f'<a data-goatcounter-click="hub/{code.lower()}/guide-{key}" href="{e(h)}"{hl}{gl_lang}>{e(n)}</a>' for n, h in guides)
     gl = f'<div class="guides">{gl}</div>' if gl else ''
+    tag = S['nt'][sc]['kart']['tag'] if key == 'nt' else a['tag'].get(code, a['tag'][sc]) if 'tag' in a else t[key + '_tag']
     # Sade kart: ikon, ad, tek satır, rehber kapsülleri, mağaza/aç düğmesi. Uzun açıklama (*_txt) yalnız JSON-LD'de,
     # platform/fiyat (*_plat) ve destek/gizlilik bağlantıları uygulamanın kendi sitesinde.
     return f'''<article class="card" style="--a:{a["a"]};--a2:{a["a2"]};--i:{i}">
   <a class="cover" href="{e(home)}"{hl} aria-label="{e(name)}"></a>
   <div class="head"><span class="ico {a["cls"]}"><img src="{base}assets/img/{a["icon"]}" alt="" width="64" height="64"></span>
-    <div class="ttl"><h2>{e(name)}</h2><p class="tag"{"" if "tag" not in a or code in a["tag"] else f' lang="{sc}"'}>{e(a["tag"].get(code, a["tag"][sc]) if "tag" in a else t[key + "_tag"])}</p></div><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+    <div class="ttl"><h2>{e(name)}</h2><p class="tag"{"" if "tag" not in a or code in a["tag"] else f' lang="{sc}"'}>{e(tag)}</p></div><svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></div>
   {gl}<div class="stores">{stores}</div>
 </article>'''
 
@@ -320,7 +316,7 @@ def jsonld(code, t, S):
         sc, home, *_ = app_links(k, code, S)
         name = S['nh'][sc]['brand'] if k == 'nh' else a['name']
         node = {'@type': 'WebApplication' if not a['ios'] else 'MobileApplication', '@id': SITE + a['path'] + '#app', 'name': name,
-                'url': home, 'description': a['txt'][code] if 'txt' in a else t[k + '_txt'], 'applicationCategory': a['category'],
+                'url': home, 'description': S['nt'][sc]['sayfa']['desc'] if k == 'nt' else t[k + '_txt'], 'applicationCategory': a['category'],
                 'author': {'@id': ORG}, 'publisher': {'@id': ORG}}
         if k in TR_ONLY:
             node.update({'operatingSystem': 'Any (web browser)', 'inLanguage': 'tr', 'isAccessibleForFree': True,
@@ -454,7 +450,7 @@ def build_llms(S):
         f'Live demo in {len(S["is"])} languages (Elif & Ege, sample data); English: {SITE}WeddingInvite/en/. Details: {SITE}WeddingInvite/llms.txt',
         f'- [NamazTogether]({SITE}NamazTogether/): free web page for tracking the five daily prayers (namaz) with family and friends. One person sets up a group and '
         'shares one link; everyone marks prayers as prayed or made up (kaza) and sees the group day view, monthly calendar and summary. '
-        f'No app, account or password. Turkish. Details: {SITE}NamazTogether/llms.txt',
+        f'No app, account or password. {len(S["nt"])} languages. Details: {SITE}NamazTogether/llms.txt',
         f'- [Sence]({SITE}Sence/en/): coming soon to the App Store and Google Play. Ask a question under a nickname and the crowd votes: '
         'Yes/No, Pick (2–4 options) or Rate (0–10); votes stay private, only the numbers are shown. 16 languages, 18+. '
         f'Details: {SITE}Sence/llms.txt',
@@ -479,6 +475,8 @@ def main():
         sys.exit('i18n/tr.json ve i18n/en.json gerekli')
     S = {'kfx': sub_langs('Kuafix'), 'tv': sub_langs('TurnuVolt'), 'nh': sub_langs('NotHesaplayici'), 'pob': sub_langs('PinkOrBlue'),
          'is': sub_langs('WeddingInvite'), 'is_g': sub_guides('WeddingInvite'), 'nf_g': sub_guides('NobetFormal'), 'pob_g': sub_guides('PinkOrBlue'), 'tv_g': sub_guides('TurnuVolt')}
+    nt_dil = os.path.join(SIBLINGS, 'NamazTogether', '_src', 'dil')
+    S['nt'] = {f[:-5]: load_json(os.path.join(nt_dil, f)) for f in os.listdir(nt_dil) if f.endswith('.json')}
     symbols = read(os.path.join(SRC, 'symbols.svg')).strip()
     for c in built:
         build(c, T, built, S, symbols)
