@@ -64,11 +64,18 @@ APPS = {
     # Sence: henüz yayında değil ('soon'). Kart yalnız TR/EN sitesine gider, iki mağaza da "Yakında" (ana sitenin "soon" metni);
     # 33 dile ayrı metin yok: kartın tek satırı Sence sitesinin kendi dilinden (TR, diğer bütün diller EN). JSON-LD'ye girmez.
     'sc': {'name': 'Sence', 'repo': 'Sence', 'path': 'Sence/', 'icon': 'sence.png', 'cls': 'ico-sence', 'a': '#22d3ee', 'a2': '#a78bfa',
-           'ios': None, 'play': None, 'guides': (), 'category': 'SocialNetworkingApplication', 'soon': True,
+           'ios': None, 'play': None, 'category': 'SocialNetworkingApplication', 'soon': True,
+           # Kartın üç satırı Sence sayfasının bölümlerine gider (adlar o bölümlerin kendi başlıkları)
+           'guides': (('sekiller', {'tr': 'Üç şekilde sor', 'en': 'Three ways to ask'}),
+                      ('nasil', {'tr': 'Nasıl çalışır?', 'en': 'How it works'}),
+                      ('guven', {'tr': 'Rahatça sor', 'en': 'Ask freely'})),
            'tag': {'tr': 'Kararsız mısın? Herkes oylasın', 'en': 'Ask it. The crowd votes.'}},
     # NamazTogether: arayüzü yalnız Türkçe web sayfası; kart yalnız TR ve EN ana sayfada (ONLY), metinleri burada.
     'nt': {'name': 'NamazTogether', 'repo': 'NamazTogether', 'path': 'NamazTogether/', 'icon': 'namaztogether.png', 'cls': 'ico-nt',
-           'a': '#38bdf8', 'a2': '#2dd4bf', 'ios': None, 'play': None, 'guides': (), 'category': 'LifestyleApplication',
+           'a': '#38bdf8', 'a2': '#2dd4bf', 'ios': None, 'play': None, 'category': 'LifestyleApplication',
+           'guides': (('aile-namaz-takibi', {'tr': 'Ailece namaz takibi', 'en': 'Tracking prayers as a family'}),
+                      ('kaza-namazi-takibi', {'tr': 'Kaza namazı takibi', 'en': 'Missed prayers (qada)'}),
+                      ('namaz-takip-cizelgesi', {'tr': 'Aylık namaz çizelgesi', 'en': 'Monthly prayer chart'})),
            'tag': {'tr': 'Birlikte namaz takibi', 'en': 'Track daily prayers together (Turkish)'},
            'open': {'tr': 'Grubunu kur', 'en': 'Open the page'},
            'txt': {'tr': 'Aileni ve arkadaşlarını tek linkle davet et, beş vakti birlikte işaretleyin; günü, takvimi ve özeti birlikte görün. Uygulama ve üyelik gerekmez.',
@@ -160,7 +167,10 @@ def app_links(key, code, S, t=None):
     base = SITE + a['path']
     if a.get('soon'):   # yayında olmayan uygulama (Sence): yalnız TR ve EN sitesi var
         c = 'tr' if code == 'tr' else 'en'
-        return c, base + sub_dir(c), None, None, []
+        home = base + sub_dir(c)
+        return c, home, None, None, [(n[c], f'{home}#{x}') for x, n in a['guides']]
+    if key == 'nt':   # rehber sayfaları Türkçe, satır yazısı ana sayfanın dilinde
+        return 'tr', base, None, None, [(n.get(code, n['en']), f'{base}{x}/') for x, n in a['guides']]
     if key in TR_ONLY:   # yalnız Türkçe site: kapsül yazısı ana sayfanın dilinde, adres Türkçe rehber
         G = S.get('nf_g', {}).get('tr')
         guides = [((t or {}).get(f'nf_g_{x}') or G[f'{x}_name'], base + G[f'{x}_slug'] + '/') for x in a['guides']] if G else []
@@ -226,7 +236,8 @@ def card(key, i, code, t, S, base):
         target = home + S['pob'][sc]['fx_slug'] + '/' if key == 'pob' else home
         stores = (f'<a data-goatcounter-click="hub/{code.lower()}/open-{key}" class="st" href="{e(target)}"{hl}>'
                   f'<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>{e(a["open"][code] if "open" in a else t[key + "_open"])}</a>')
-    gl = ''.join(f'<a data-goatcounter-click="hub/{code.lower()}/guide-{key}" href="{e(h)}"{hl}>{e(n)}</a>' for n, h in guides)
+    gl_lang = f' lang="{sc}"' if a.get('soon') and sc != code else ''
+    gl = ''.join(f'<a data-goatcounter-click="hub/{code.lower()}/guide-{key}" href="{e(h)}"{hl}{gl_lang}>{e(n)}</a>' for n, h in guides)
     gl = f'<div class="guides">{gl}</div>' if gl else ''
     # Sade kart: ikon, ad, tek satır, rehber kapsülleri, mağaza/aç düğmesi. Uzun açıklama (*_txt) yalnız JSON-LD'de,
     # platform/fiyat (*_plat) ve destek/gizlilik bağlantıları uygulamanın kendi sitesinde.
@@ -298,7 +309,7 @@ def build(code, T, built, S, symbols):
 <meta property="og:locale" content="{LANG[code][3]}">
 <meta property="og:image" content="{SITE}assets/img/icon-512.png">
 <meta name="theme-color" content="#08090d">
-<link rel="stylesheet" href="{base}assets/style.css?v=6">
+<link rel="stylesheet" href="{base}assets/style.css?v=7">
 <script>try{{var s=localStorage.getItem('ab_theme');var d=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',d)}}catch(e){{}}</script>
 <script data-goatcounter="https://anbertech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {jsonld(code, t, S)}

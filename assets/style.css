@@ -52,6 +52,8 @@
   --svg-heart:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20d%3D%22M12%2021C-8%208%207-1%2012%207c5-8%2020%201%200%2014Z%22%2F%3E%3C%2Fsvg%3E");
   --svg-list:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20d%3D%22M9%206h12M9%2012h12M9%2018h12M3%206h1m-1%206h1m-1%206h1%22%2F%3E%3C%2Fsvg%3E");
   --svg-balance:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20d%3D%22M12%203v17m-5%200h10M4%206h16m-15%200L2%2014q3%203%206%200L5%206Zm14%200-3%208q3%203%206%200l-3-8Z%22%2F%3E%3C%2Fsvg%3E");
+  --svg-lock:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20d%3D%22M6%2011h12a2%202%200%20012%202v6a2%202%200%2001-2%202H6a2%202%200%2001-2-2v-6a2%202%200%20012-2Zm2%200V7a4%204%200%20018%200v4m-4%204v2%22%2F%3E%3C%2Fsvg%3E");
+  --svg-people:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20d%3D%22M12.5%207.5a3.5%203.5%200%2011-7%200%203.5%203.5%200%20017%200ZM2%2020q0-6%207-6t7%206M16%204.3a3.5%203.5%200%20010%206.4M18%2014.4q4%201%204%205.6%22%2F%3E%3C%2Fsvg%3E");
   --svg-sun:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20d%3D%22M17%2012a5%205%200%2011-10%200%205%205%200%201110%200ZM12%202v2m0%2016v2M2%2012h2m16%200h2M5%205l1.5%201.5m11%2011L19%2019m0-14-1.5%201.5m-11%2011L5%2019%22%2F%3E%3C%2Fsvg%3E");
   --svg-moon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%20d%3D%22M21%2013A9%209%200%201111%203a8%208%200%200010%2010Z%22%2F%3E%3C%2Fsvg%3E");
 }
@@ -61,6 +63,8 @@
 .card:has(.ico-nothesaplayici){--g1:var(--svg-cap);--g2:var(--svg-calc);--g3:var(--svg-chart)}
 .card:has(.ico-is){--g1:var(--svg-mail);--g2:var(--svg-heart);--g3:var(--svg-vote)}
 .card:has(.ico-nobet){--g1:var(--svg-calendar);--g2:var(--svg-balance);--g3:var(--svg-list)}
+.card:has(.ico-nt){--g1:var(--svg-people);--g2:var(--svg-vote);--g3:var(--svg-calendar)}
+.card:has(.ico-sence){--g1:var(--svg-vote);--g2:var(--svg-list);--g3:var(--svg-lock)}
 /* AnberTech · shared layout for all locales */
 :root{
   color-scheme:dark;
@@ -176,7 +180,7 @@ h2{font-size:clamp(1.4rem,2.15vw,1.9rem);font-weight:760;line-height:1.22;letter
 .st.off{background:var(--hover);color:var(--sub);border-color:transparent}
 a.st:hover{border-color:var(--icon);transform:translateY(-2px)}
 a.st:only-child:hover{background:var(--tint)}
-.card:nth-last-child(-n+2):nth-child(n+7){grid-column:span 3;gap:22px}
+.card:nth-last-child(-n+2):nth-child(n+7){grid-column:span 3}
 [dir=rtl] .guides a:after{transform:rotate(135deg)}
 [dir=rtl] .go,[dir=rtl] .st:only-child svg{transform:scaleX(-1)}
 @media(hover:hover){
@@ -250,9 +254,9 @@ footer{flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px soli
  .hero:lang(tr){--size:19.6vw;--pos:87%}
 }
 
-/* Seven-product locales */
+/* Seven-product locales: last card spans the row, its three links sit side by side */
 @media(min-width:660px){
- .card:last-child:nth-child(7){grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center}
- .card:last-child:nth-child(7) .stores{border:0;padding:0;margin:0;flex:0 1 46%}
- .card:last-child:nth-child(7) .head{flex:auto}
+ .card:last-child:nth-child(7){grid-column:1/-1;display:grid;grid-template-columns:1fr 46%;column-gap:24px;align-items:center}
+ .card:last-child:nth-child(7) .guides{grid-area:2/1/3/3;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;margin-bottom:0}
+ .card:last-child:nth-child(7) .stores{grid-area:1/2;border:0;padding:0;margin:0}
 }
