@@ -133,12 +133,18 @@ APPS = {
     # NamazTogether: web uygulaması, bu sitedeki 33 dilin hepsinde; kart ve rehber metinleri ../NamazTogether/_src/dil/<dil>.json
     'nt': {'name': 'NamazTogether', 'repo': 'NamazTogether', 'url': 'https://namaz.anbertech.app/', 'icon': 'namaztogether.png', 'cls': 'ico-nt',
            'a': '#7c5cf0', 'a2': '#57c3d0', 'ios': None, 'play': None, 'category': 'LifestyleApplication'},
+    # Nöbet Çözücü: hesaplı, davet kodlu Türkçe web uygulaması (Render). Yalnız Türkçe ana sayfada görünür; metinleri burada.
+    'nc': {'name': 'Nöbet Çözücü', 'repo': None, 'url': 'https://nobet.anbertech.app/', 'icon': 'nobetcozucu.png', 'cls': 'ico-nc',
+           'a': '#f5b943', 'a2': '#00c7c7', 'ios': None, 'play': None, 'category': 'BusinessApplication',
+           'tag': {'tr': 'Sağlık ekipleri için nöbet listesi'}, 'open': 'Siteyi aç',
+           'txt': 'Doktorlar, hemşireler ve tüm sağlık çalışanları için aylık nöbet listesi hazırlar: izinleri, istekleri ve dinlenme '
+                  'kurallarını hesaba katar, ekip aynı liste üzerinde birlikte çalışır; Excel, Word ve PDF olarak indirilir. Davet koduyla kayıt olunur.'},
 }
-ORDER = ('kfx', 'pob', 'tv', 'nh', 'is', 'nf', 'nt', 'sc')
+ORDER = ('kfx', 'pob', 'tv', 'nh', 'is', 'nc', 'nf', 'nt', 'sc')
 # Tek dilli (Türkçe) web sayfaları: kart doğrudan sayfayı açar, destek/gizlilik bağlantısı yok
 TR_ONLY = ('nf',)
 # PinkOrBlue bu dillerde gösterilmez (doğum öncesi cinsiyet açıklaması Hindistan ve Çin'de yasal olarak kısıtlı)
-HIDE = {'pob': {'hi', 'zh-Hans', 'zh-Hant'}}
+HIDE = {'pob': {'hi', 'zh-Hans', 'zh-Hant'}, 'nc': set(LANG) - {'tr'}}
 POB_DOCS = {'tr': ('destek/', 'gizlilik/')}
 STR_KEYS = ['title', 'meta_desc', 'h1_a', 'h1_b', 'lead', 'aria_theme', 'aria_lang', 'soon', 'support', 'privacy',
             'kfx_tag', 'kfx_txt', 'kfx_plat', 'tv_tag', 'tv_txt', 'tv_plat', 'nh_tag', 'nh_txt', 'nh_plat',
@@ -222,6 +228,8 @@ def app_links(key, code, S, t=None):
         c = sub_code(code, a['tag'])
         home = base + ('' if c == 'tr' else c + '/')   # Sence klasörleri büyük harfli (zh-Hans/)
         return c, home, None, None, [(n[c], f'{home}#{x}') for x, n in a['guides']]
+    if key == 'nc':
+        return 'tr', base, None, None, [('Giriş yap', base + 'giris'), ('Davet kodu iste', base + 'giris#kod')]
     if key == 'nt':
         c = sub_code(code, S['nt'])
         home = base + sub_dir(c)
@@ -291,7 +299,7 @@ def card(key, i, code, t, S, base):
     else:   # web sitesi: "aç" düğmesi (PinkOrBlue'da parti odası sayfası), kapsüller ayrıca görünür
         target = home + S['pob'][sc]['fx_slug'] + '/' if key == 'pob' else home
         stores = (f'<a data-goatcounter-click="hub/{code.lower()}/open-{key}" class="st" href="{e(target)}"{hl}>'
-                  f'<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>{e(S["nt"][sc]["kart"]["open"] if key == "nt" else t[key + "_open"])}</a>')
+                  f'<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>{e(S["nt"][sc]["kart"]["open"] if key == "nt" else a.get("open") or t[key + "_open"])}</a>')
     gl_lang = f' lang="{sc}"' if a.get('soon') and sc == 'en' != code else ''
     gl = ''.join(f'<a data-goatcounter-click="hub/{code.lower()}/guide-{key}" href="{e(h)}"{hl}{gl_lang}>{e(n)}</a>' for n, h in guides)
     gl = f'<div class="guides">{gl}</div>' if gl else ''
@@ -317,9 +325,11 @@ def jsonld(code, t, S):
         sc, home, *_ = app_links(k, code, S)
         name = S['nh'][sc]['brand'] if k == 'nh' else a['name']
         node = {'@type': 'WebApplication' if not a['ios'] else 'MobileApplication', '@id': a['url'] + '#app', 'name': name,
-                'url': home, 'description': S['nt'][sc]['sayfa']['desc'] if k == 'nt' else t[k + '_txt'], 'applicationCategory': a['category'],
+                'url': home, 'description': S['nt'][sc]['sayfa']['desc'] if k == 'nt' else a.get('txt') or t[k + '_txt'], 'applicationCategory': a['category'],
                 'author': {'@id': ORG}, 'publisher': {'@id': ORG}}
-        if k in TR_ONLY:
+        if k == 'nc':   # davet kodlu; fiyat bilgisi yazılmaz
+            node.update({'operatingSystem': 'Any (web browser)', 'inLanguage': 'tr'})
+        elif k in TR_ONLY:
             node.update({'operatingSystem': 'Any (web browser)', 'inLanguage': 'tr', 'isAccessibleForFree': True,
                          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TRY'}})
         elif not a['ios']:
@@ -366,7 +376,7 @@ def build(code, T, built, S, symbols):
 <meta property="og:locale" content="{LANG[code][3]}">
 <meta property="og:image" content="{SITE}assets/img/icon-512.png">
 <meta name="theme-color" content="#08090d">
-<link rel="stylesheet" href="{base}assets/style.css?v=7">
+<link rel="stylesheet" href="{base}assets/style.css?v=8">
 <script>try{{var s=localStorage.getItem('ab_theme');var d=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',d)}}catch(e){{}}</script>
 <script data-goatcounter="https://anbertech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {jsonld(code, t, S)}
@@ -441,6 +451,9 @@ def build_llms(S):
         f'Free web calculators: {", ".join(h for _, h in ng)}. Details: https://nothesaplayici.anbertech.app/llms.txt',
         f'- [Formal Nöbet Çözücü](https://formalnobet.anbertech.app/): free in-browser tool that builds balanced monthly on-call (nöbet) schedules for hospital doctors '
         f'around overtime targets, leave and holidays. Turkish. Details: https://formalnobet.anbertech.app/llms.txt',
+        '- [Nöbet Çözücü](https://nobet.anbertech.app/): web app that prepares monthly duty rosters (nöbet listesi) for doctors, nurses and all '
+        'healthcare staff: leave, requests and rest rules, teamwork on the same roster, Excel, Word and PDF export. Turkish. Sign-up needs an invite code '
+        f'(request one at {EMAIL}). Separate from Formal Nöbet Çözücü, which needs no account.',
         '',
         f'- [PinkOrBlue](https://pinkorblue.anbertech.app/): free online gender reveal party in the browser. Parents share one link; family and friends (around 30 people) '
         'vote boy or girl, add guesses, inflate one balloon together by tapping and see the result on every screen in the same second; message wall, '
