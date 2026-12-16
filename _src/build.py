@@ -44,27 +44,27 @@ RASTER_FLAGS = {'es', 'es-mx'}
 NEAR = {'es-MX': 'es', 'pt-BR': 'pt', 'pt-PT': 'pt', 'zh-Hant': 'zh-Hans'}
 
 APPS = {
-    'kfx': {'name': 'Kuafix', 'repo': 'Kuafix', 'path': 'Kuafix/', 'icon': 'kuafix.png', 'cls': 'ico-kuafix', 'a': '#22d3ee', 'a2': '#34d399',
+    'kfx': {'name': 'Kuafix', 'repo': 'Kuafix', 'url': 'https://kuafix.anbertech.app/', 'icon': 'kuafix.png', 'cls': 'ico-kuafix', 'a': '#22d3ee', 'a2': '#34d399',
             'ios': 'https://apps.apple.com/app/id6746421487', 'ios_tr': 'https://apps.apple.com/tr/app/kuafix/id6746421487?l=tr',
             'play': 'https://play.google.com/store/apps/details?id=com.anbertech.kuafix', 'guides': ('book', 'fin', 'ai'),
             'category': 'BusinessApplication'},
-    'tv': {'name': 'TurnuVolt', 'repo': 'TurnuVolt', 'path': 'TurnuVolt/', 'icon': 'turnuvolt.png', 'cls': 'ico-turnuvolt', 'a': '#fbbf24', 'a2': '#f59e0b',
+    'tv': {'name': 'TurnuVolt', 'repo': 'TurnuVolt', 'url': 'https://turnuvolt.anbertech.app/', 'icon': 'turnuvolt.png', 'cls': 'ico-turnuvolt', 'a': '#fbbf24', 'a2': '#f59e0b',
            'ios': 'https://apps.apple.com/app/id6745177155', 'ios_tr': 'https://apps.apple.com/tr/app/turnuvolt/id6745177155?l=tr',
            'play': 'https://play.google.com/store/apps/details?id=com.anbertech.turnuvolt', 'guides': ('fx', 'table', 'bracket'), 'category': 'SportsApplication'},
-    'nh': {'name': 'Not Hesaplayıcı', 'repo': 'NotHesaplayici', 'path': 'NotHesaplayici/', 'icon': 'nothesaplayici.png', 'cls': 'ico-nothesaplayici',
+    'nh': {'name': 'Not Hesaplayıcı', 'repo': 'NotHesaplayici', 'url': 'https://nothesaplayici.anbertech.app/', 'icon': 'nothesaplayici.png', 'cls': 'ico-nothesaplayici',
            'a': '#60a5fa', 'a2': '#818cf8', 'ios': 'https://apps.apple.com/app/id6745179531',
            'ios_tr': 'https://apps.apple.com/tr/app/not-hesaplay%C4%B1c%C4%B1/id6745179531?l=tr',
            'play': 'https://play.google.com/store/apps/details?id=com.anbertech.nothesaplayici', 'guides': ('fin', 'avg', 'gpa'), 'category': 'EducationalApplication'},
-    'nf': {'name': 'Formal Nöbet Çözücü', 'repo': 'NobetFormal', 'path': 'NobetFormal/', 'icon': 'nobetformal.png', 'cls': 'ico-nobet',
+    'nf': {'name': 'Formal Nöbet Çözücü', 'repo': 'NobetFormal', 'url': 'https://formalnobet.anbertech.app/', 'icon': 'nobetformal.png', 'cls': 'ico-nobet',
            'a': '#f472b6', 'a2': '#fb7185', 'ios': None, 'play': None, 'guides': ('liste', 'adil'), 'category': 'BusinessApplication'},
-    'pob': {'name': 'PinkOrBlue', 'repo': 'PinkOrBlue', 'path': 'PinkOrBlue/', 'icon': 'pinkorblue.png', 'cls': 'ico-pob',
+    'pob': {'name': 'PinkOrBlue', 'repo': 'PinkOrBlue', 'url': 'https://pinkorblue.anbertech.app/', 'icon': 'pinkorblue.png', 'cls': 'ico-pob',
             'a': '#FF8FB8', 'a2': '#7EC8FF', 'ios': None, 'play': None, 'guides': ('party', 'vote', 'far'), 'category': 'LifestyleApplication', 'web': True},
-    'is': {'name': 'WeddingInvite', 'repo': 'WeddingInvite', 'path': 'WeddingInvite/', 'icon': 'weddinginvite.png', 'cls': 'ico-is',
+    'is': {'name': 'WeddingInvite', 'repo': 'WeddingInvite', 'url': 'https://wedding.anbertech.app/', 'icon': 'weddinginvite.png', 'cls': 'ico-is',
            'a': '#b9a77a', 'a2': '#a8a9ad', 'ios': None, 'play': None, 'guides': ('make', 'engage', 'rsvp'), 'category': 'LifestyleApplication'},
-    # Sence: henüz yayında değil ('soon'). Kart sitenin o dildeki sayfasına gider, iki mağaza da "Yakında" (ana sitenin "soon" metni);
+    # Sence ('soon'): App Store'da (16.12.2026), Google Play "Yakında". Kart sitenin o dildeki sayfasına gider;
     # Sitesi olmayan dillerde akraba dil (NEAR), o da yoksa İngilizce. JSON-LD'ye girmez.
-    'sc': {'name': 'Sence', 'repo': 'Sence', 'path': 'Sence/', 'icon': 'sence.png', 'cls': 'ico-sence', 'a': '#22d3ee', 'a2': '#a78bfa',
-           'ios': None, 'play': None, 'category': 'SocialNetworkingApplication', 'soon': True,
+    'sc': {'name': 'Sence', 'repo': 'Sence', 'url': 'https://sence.anbertech.app/', 'icon': 'sence.png', 'cls': 'ico-sence', 'a': '#22d3ee', 'a2': '#a78bfa',
+           'ios': 'https://apps.apple.com/app/id6834803151', 'play': None, 'category': 'SocialNetworkingApplication', 'soon': True,
            # Kartın üç satırı Sence sayfasının bölümlerine gider; metinler Sence sitesinin o dildeki kendi başlıkları
            'guides': (('sekiller', {'tr': 'Üç şekilde sor',
                                    'en': 'Three ways to ask',
@@ -131,8 +131,8 @@ APPS = {
                    'hi': 'उलझन में? हम तय करेंगे',
                    'id': 'Bingung? Kami pilihkan'}},
     # NamazTogether: web uygulaması, bu sitedeki 33 dilin hepsinde; kart ve rehber metinleri ../NamazTogether/_src/dil/<dil>.json
-    'nt': {'name': 'NamazTogether', 'repo': 'NamazTogether', 'path': 'NamazTogether/', 'icon': 'namaztogether.png', 'cls': 'ico-nt',
-           'a': '#38bdf8', 'a2': '#2dd4bf', 'ios': None, 'play': None, 'category': 'LifestyleApplication'},
+    'nt': {'name': 'NamazTogether', 'repo': 'NamazTogether', 'url': 'https://namaz.anbertech.app/', 'icon': 'namaztogether.png', 'cls': 'ico-nt',
+           'a': '#7c5cf0', 'a2': '#57c3d0', 'ios': None, 'play': None, 'category': 'LifestyleApplication'},
 }
 ORDER = ('kfx', 'pob', 'tv', 'nh', 'is', 'nf', 'nt', 'sc')
 # Tek dilli (Türkçe) web sayfaları: kart doğrudan sayfayı açar, destek/gizlilik bağlantısı yok
@@ -217,7 +217,7 @@ def sub_dir(c):
 def app_links(key, code, S, t=None):
     """(sitedeki dil, ana sayfa, destek, gizlilik, [(rehber adı, adres)]). t: ana sitenin o dildeki metinleri (Nöbet kapsül adları için)"""
     a = APPS[key]
-    base = SITE + a['path']
+    base = a['url']
     if a.get('soon'):   # yayında olmayan uygulama (Sence): 16 dilde sitesi var
         c = sub_code(code, a['tag'])
         home = base + ('' if c == 'tr' else c + '/')   # Sence klasörleri büyük harfli (zh-Hans/)
@@ -274,8 +274,9 @@ def card(key, i, code, t, S, base):
         name = S['nh'][sc]['brand']
     stores = ''
     hl = '' if sc == code else f' hreflang="{sc}"'
-    if a.get('soon'):   # iki mağaza da "Yakında", bağlantısız
-        stores = (f'<span class="st off"><svg class="ic" aria-hidden="true"><use href="#i-apple"/></svg>{e(t["soon"])}</span>'
+    if a.get('soon'):   # App Store bağlantılı, Google Play "Yakında"
+        stores = (f'<a data-goatcounter-click="hub/{code.lower()}/appstore-{key}" class="st" href="{e(a["ios"])}" target="_blank" rel="noopener" aria-label="App Store">'
+                  f'<svg class="ic" aria-hidden="true"><use href="#i-apple"/></svg>App Store</a>'
                   f'<span class="st off"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>{e(t["soon"])}</span>')
     elif a['ios']:
         ios = a['ios_tr'] if code == 'tr' else a['ios']
@@ -308,14 +309,14 @@ def card(key, i, code, t, S, base):
 def jsonld(code, t, S):
     graph = [{'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'email': EMAIL,
               'logo': SITE + 'assets/img/icon-512.png', 'description': t['lead'],
-              'owns': [{'@id': SITE + APPS[k]['path'] + '#app'} for k in ORDER if code not in HIDE.get(k, ()) and not APPS[k].get('soon')]}]
+              'owns': [{'@id': APPS[k]['url'] + '#app'} for k in ORDER if code not in HIDE.get(k, ()) and not APPS[k].get('soon')]}]
     for k in ORDER:
         if code in HIDE.get(k, ()) or APPS[k].get('soon'):
             continue
         a = APPS[k]
         sc, home, *_ = app_links(k, code, S)
         name = S['nh'][sc]['brand'] if k == 'nh' else a['name']
-        node = {'@type': 'WebApplication' if not a['ios'] else 'MobileApplication', '@id': SITE + a['path'] + '#app', 'name': name,
+        node = {'@type': 'WebApplication' if not a['ios'] else 'MobileApplication', '@id': a['url'] + '#app', 'name': name,
                 'url': home, 'description': S['nt'][sc]['sayfa']['desc'] if k == 'nt' else t[k + '_txt'], 'applicationCategory': a['category'],
                 'author': {'@id': ORG}, 'publisher': {'@id': ORG}}
         if k in TR_ONLY:
@@ -428,32 +429,32 @@ def build_llms(S):
         '',
         '## Apps',
         '',
-        f'- [Kuafix]({SITE}Kuafix/): hair salon and barber booking app for Turkey (one app for hairdressers and customers): booking calendar, '
+        f'- [Kuafix](https://kuafix.anbertech.app/): hair salon and barber booking app for Turkey (one app for hairdressers and customers): booking calendar, '
         'payment and income tracking, busy-hour statistics, online booking and AI hairstyle try-on. iPhone, iPad and Android. The app is in Turkish. '
         'Free to download and free for customers; hairdresser panel needs Hairdresser Premium (399 TL/month) after a 1-month free trial. '
-        f'Guides: {", ".join(h for _, h in kg)}. Details: {SITE}Kuafix/llms.txt',
-        f'- [TurnuVolt]({SITE}TurnuVolt/): tournament and league organizer for any game, from football to chess and esports: league and knockout fixtures, '
+        f'Guides: {", ".join(h for _, h in kg)}. Details: https://kuafix.anbertech.app/llms.txt',
+        f'- [TurnuVolt](https://turnuvolt.anbertech.app/): tournament and league organizer for any game, from football to chess and esports: league and knockout fixtures, '
         'scores, standings, podium. iPhone, iPad and Android, 33 languages, one-time purchase. '
-        f'Free web fixture generator: {tg[0][1]}. Details: {SITE}TurnuVolt/llms.txt',
-        f'- [Not Hesaplayıcı / Grade Calculator]({SITE}NotHesaplayici/): course average, the final exam grade needed to pass, and GPA (GANO) tracking. '
+        f'Free web fixture generator: {tg[0][1]}. Details: https://turnuvolt.anbertech.app/llms.txt',
+        f'- [Not Hesaplayıcı / Grade Calculator](https://nothesaplayici.anbertech.app/): course average, the final exam grade needed to pass, and GPA (GANO) tracking. '
         'Free, ad-free, offline, no account. iPhone, iPad and Android, 17 languages. '
-        f'Free web calculators: {", ".join(h for _, h in ng)}. Details: {SITE}NotHesaplayici/llms.txt',
-        f'- [Formal Nöbet Çözücü]({SITE}NobetFormal/): free in-browser tool that builds balanced monthly on-call (nöbet) schedules for hospital doctors '
-        f'around overtime targets, leave and holidays. Turkish. Details: {SITE}NobetFormal/llms.txt',
+        f'Free web calculators: {", ".join(h for _, h in ng)}. Details: https://nothesaplayici.anbertech.app/llms.txt',
+        f'- [Formal Nöbet Çözücü](https://formalnobet.anbertech.app/): free in-browser tool that builds balanced monthly on-call (nöbet) schedules for hospital doctors '
+        f'around overtime targets, leave and holidays. Turkish. Details: https://formalnobet.anbertech.app/llms.txt',
         '',
-        f'- [PinkOrBlue]({SITE}PinkOrBlue/): free online gender reveal party in the browser. Parents share one link; family and friends (around 30 people) '
+        f'- [PinkOrBlue](https://pinkorblue.anbertech.app/): free online gender reveal party in the browser. Parents share one link; family and friends (around 30 people) '
         'vote boy or girl, add guesses, inflate one balloon together by tapping and see the result on every screen in the same second; message wall, '
         'mini game and Instagram story card. No app or account, room data deleted 7 days after the party, 15 languages. '
-        f'Create a room: {SITE}PinkOrBlue/en/virtual-gender-reveal/ (Turkish: {SITE}PinkOrBlue/cinsiyet-partisi/). Details: {SITE}PinkOrBlue/llms.txt',
-        f'- [WeddingInvite]({SITE}WeddingInvite/): online wedding and engagement invitation in the browser: opening animation, '
+        f'Create a room: https://pinkorblue.anbertech.app/en/virtual-gender-reveal/ (Turkish: https://pinkorblue.anbertech.app/cinsiyet-partisi/). Details: https://pinkorblue.anbertech.app/llms.txt',
+        f'- [WeddingInvite](https://wedding.anbertech.app/): online wedding and engagement invitation in the browser: opening animation, '
         'music, countdown, directions, weather, add-to-calendar and RSVP in one link. No app or account. '
-        f'Live demo in {len(S["is"])} languages (Elif & Ege, sample data); English: {SITE}WeddingInvite/en/. Details: {SITE}WeddingInvite/llms.txt',
-        f'- [NamazTogether]({SITE}NamazTogether/): free web page for tracking the five daily prayers (namaz) with family and friends. One person sets up a group and '
+        f'Live demo in {len(S["is"])} languages (Elif & Ege, sample data); English: https://wedding.anbertech.app/en/. Details: https://wedding.anbertech.app/llms.txt',
+        f'- [NamazTogether](https://namaz.anbertech.app/): free web page for tracking the five daily prayers (namaz) with family and friends. One person sets up a group and '
         'shares one link; everyone marks prayers as prayed or made up (kaza) and sees the group day view, monthly calendar and summary. '
-        f'No app, account or password. {len(S["nt"])} languages. Details: {SITE}NamazTogether/llms.txt',
-        f'- [Sence]({SITE}Sence/en/): coming soon to the App Store and Google Play. Ask a question under a nickname and the crowd votes: '
+        f'No app, account or password. {len(S["nt"])} languages. Details: https://namaz.anbertech.app/llms.txt',
+        f'- [Sence](https://sence.anbertech.app/en/): on the App Store (iPhone and iPad), coming soon to Google Play. Ask a question under a nickname and the crowd votes: '
         'Yes/No, Pick (2–4 options) or Rate (0–10); votes stay private, only the numbers are shown. 16 languages, 18+. '
-        f'Details: {SITE}Sence/llms.txt',
+        f'Details: https://sence.anbertech.app/llms.txt',
         '',
         '## Contact',
         '',

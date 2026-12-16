@@ -3,11 +3,11 @@ Allow: /
 Disallow: /_src/
 
 Sitemap: https://anbertech.github.io/sitemap.xml
-Sitemap: https://anbertech.github.io/TurnuVolt/sitemap.xml
-Sitemap: https://anbertech.github.io/Kuafix/sitemap.xml
-Sitemap: https://anbertech.github.io/NotHesaplayici/sitemap.xml
-Sitemap: https://anbertech.github.io/NobetFormal/sitemap.xml
-Sitemap: https://anbertech.github.io/PinkOrBlue/sitemap.xml
-Sitemap: https://anbertech.github.io/WeddingInvite/sitemap.xml
-Sitemap: https://anbertech.github.io/Sence/sitemap.xml
-Sitemap: https://anbertech.github.io/NamazTogether/sitemap.xml
+Sitemap: https://turnuvolt.anbertech.app/sitemap.xml
+Sitemap: https://kuafix.anbertech.app/sitemap.xml
+Sitemap: https://nothesaplayici.anbertech.app/sitemap.xml
+Sitemap: https://formalnobet.anbertech.app/sitemap.xml
+Sitemap: https://pinkorblue.anbertech.app/sitemap.xml
+Sitemap: https://wedding.anbertech.app/sitemap.xml
+Sitemap: https://sence.anbertech.app/sitemap.xml
+Sitemap: https://namaz.anbertech.app/sitemap.xml
