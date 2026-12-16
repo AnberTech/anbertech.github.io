@@ -1,6 +1,6 @@
 {
  "title": "AnberTech",
- "meta_desc": "Aplicațiile AnberTech: Kuafix pentru programări la salon, TurnuVolt pentru turnee, Grade Calculator pentru note, Formal Nöbet Çözücü pentru gărzi medicale și PinkOrBlue pentru gender reveal online.",
+ "meta_desc": "Aplicațiile AnberTech: Kuafix pentru programări la salon, TurnuVolt pentru turnee, Grade Calculator pentru note, Resmî Liste Yapıcı pentru gărzi medicale și PinkOrBlue pentru gender reveal online.",
  "h1_a": "Aplicații simple.",
  "h1_b": "Treburi clare.",
  "lead": "AnberTech este un dezvoltator independent din Turcia. Fiecare aplicație face bine un singur lucru: programări, turnee, note, gărzi și petreceri gender reveal.",
@@ -24,6 +24,7 @@
  "nf_open": "Deschide instrumentul",
  "nf_g_liste": "Întocmirea graficului de gărzi",
  "nf_g_adil": "Împărțirea echitabilă a gărzilor",
+ "nf_g_mesai": "Calculul orelor suplimentare",
  "about_h2": "Despre AnberTech",
  "about_p": "AnberTech creează aplicații mobile și instrumente web care rezolvă simplu o problemă de zi cu zi. Aplicațiile sunt publicate în App Store și Google Play, iar fiecare are propriul site cu instrumente web gratuite și ghiduri.",
  "faq_h2": "Întrebări frecvente",
@@ -31,19 +32,19 @@
  "faq": [
   [
    "Aplicațiile AnberTech sunt gratuite?",
-   "Grade Calculator și Formal Nöbet Çözücü sunt gratuite. TurnuVolt se cumpără o singură dată. Kuafix se descarcă gratuit și este gratuit pentru clienți; panoul coaforului necesită abonament Premium după o lună de probă gratuită. Și PinkOrBlue este gratuit, fără aplicație și fără cont."
+   "Grade Calculator și Resmî Liste Yapıcı sunt gratuite. TurnuVolt se cumpără o singură dată. Kuafix se descarcă gratuit și este gratuit pentru clienți; panoul coaforului necesită abonament Premium după o lună de probă gratuită. Și PinkOrBlue este gratuit, fără aplicație și fără cont."
   ],
   [
    "La ce folosește fiecare aplicație?",
-   "Kuafix este pentru programări la saloane și frizerii, TurnuVolt creează programe de turnee și campionate pentru orice joc, Grade Calculator calculează media, nota necesară la examenul final și GPA-ul, iar Formal Nöbet Çözücü întocmește graficul lunar de gărzi al medicilor. PinkOrBlue este pentru un gender reveal online: toți votează fetiță sau băiețel, umflă împreună balonul și văd rezultatul în aceeași secundă."
+   "Kuafix este pentru programări la saloane și frizerii, TurnuVolt creează programe de turnee și campionate pentru orice joc, Grade Calculator calculează media, nota necesară la examenul final și GPA-ul, iar Resmî Liste Yapıcı întocmește graficul lunar de gărzi al medicilor. PinkOrBlue este pentru un gender reveal online: toți votează fetiță sau băiețel, umflă împreună balonul și văd rezultatul în aceeași secundă."
   ],
   [
    "Le pot încerca fără instalare?",
-   "Da. Site-ul TurnuVolt are un generator gratuit de program al meciurilor, iar site-ul Grade Calculator are calculatoare gratuite pentru nota finală, medie și GPA. Formal Nöbet Çözücü rulează oricum în browser. Și PinkOrBlue rulează în browser, cu un singur link."
+   "Da. Site-ul TurnuVolt are un generator gratuit de program al meciurilor, iar site-ul Grade Calculator are calculatoare gratuite pentru nota finală, medie și GPA. Resmî Liste Yapıcı rulează oricum în browser. Și PinkOrBlue rulează în browser, cu un singur link."
   ],
   [
    "În ce limbi sunt disponibile?",
-   "TurnuVolt este disponibil în 33 de limbi, iar Grade Calculator în 17. Kuafix și Formal Nöbet Çözücü sunt în turcă. PinkOrBlue este disponibil în 15 limbi."
+   "TurnuVolt este disponibil în 33 de limbi, iar Grade Calculator în 17. Kuafix și Resmî Liste Yapıcı sunt în turcă. PinkOrBlue este disponibil în 15 limbi."
   ],
   [
    "Cum vă pot contacta?",

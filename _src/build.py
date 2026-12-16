@@ -55,8 +55,8 @@ APPS = {
            'a': '#60a5fa', 'a2': '#818cf8', 'ios': 'https://apps.apple.com/app/id6745179531',
            'ios_tr': 'https://apps.apple.com/tr/app/not-hesaplay%C4%B1c%C4%B1/id6745179531?l=tr',
            'play': 'https://play.google.com/store/apps/details?id=com.anbertech.nothesaplayici', 'guides': ('fin', 'avg', 'gpa'), 'category': 'EducationalApplication'},
-    'nf': {'name': 'Formal Nöbet Çözücü', 'repo': 'NobetFormal', 'url': 'https://formalnobet.anbertech.app/', 'icon': 'nobetformal.png', 'cls': 'ico-nobet',
-           'a': '#f472b6', 'a2': '#fb7185', 'ios': None, 'play': None, 'guides': ('liste', 'adil'), 'category': 'BusinessApplication'},
+    'nf': {'name': 'Resmî Liste Yapıcı', 'repo': 'NobetFormal', 'url': 'https://formalnobet.anbertech.app/', 'icon': 'nobetformal.png', 'cls': 'ico-nobet',
+           'a': '#f472b6', 'a2': '#fb7185', 'ios': None, 'play': None, 'guides': ('liste', 'adil', 'mesai'), 'category': 'BusinessApplication'},
     'pob': {'name': 'PinkOrBlue', 'repo': 'PinkOrBlue', 'url': 'https://pinkorblue.anbertech.app/', 'icon': 'pinkorblue.png', 'cls': 'ico-pob',
             'a': '#FF8FB8', 'a2': '#7EC8FF', 'ios': None, 'play': None, 'guides': ('party', 'vote', 'far'), 'category': 'LifestyleApplication', 'web': True},
     'is': {'name': 'WeddingInvite', 'repo': 'WeddingInvite', 'url': 'https://wedding.anbertech.app/', 'icon': 'weddinginvite.png', 'cls': 'ico-is',
@@ -148,7 +148,7 @@ HIDE = {'pob': {'hi', 'zh-Hans', 'zh-Hant'}, 'nc': set(LANG) - {'tr'}}
 POB_DOCS = {'tr': ('destek/', 'gizlilik/')}
 STR_KEYS = ['title', 'meta_desc', 'h1_a', 'h1_b', 'lead', 'aria_theme', 'aria_lang', 'soon', 'support', 'privacy',
             'kfx_tag', 'kfx_txt', 'kfx_plat', 'tv_tag', 'tv_txt', 'tv_plat', 'nh_tag', 'nh_txt', 'nh_plat',
-            'nf_tag', 'nf_txt', 'nf_plat', 'nf_open', 'nf_g_liste', 'nf_g_adil', 'pob_tag', 'pob_txt', 'pob_plat', 'pob_open', 'is_tag', 'is_txt', 'is_plat', 'is_open', 'about_h2', 'about_p', 'faq_h2', 'rights']
+            'nf_tag', 'nf_txt', 'nf_plat', 'nf_open', 'nf_g_liste', 'nf_g_adil', 'nf_g_mesai', 'pob_tag', 'pob_txt', 'pob_plat', 'pob_open', 'is_tag', 'is_txt', 'is_plat', 'is_open', 'about_h2', 'about_p', 'faq_h2', 'rights']
 FAQ_LEN = 5
 
 
@@ -229,14 +229,14 @@ def app_links(key, code, S, t=None):
         home = base + ('' if c == 'tr' else c + '/')   # Sence klasörleri büyük harfli (zh-Hans/)
         return c, home, None, None, [(n[c], f'{home}#{x}') for x, n in a['guides']]
     if key == 'nc':
-        return 'tr', base, None, None, [('Giriş yap', base + 'giris'), ('Davet kodu iste', base + 'giris#kod')]
+        return 'tr', base, None, None, [('Giriş yap', base + 'giris'), ('Davet koduyla kayıt ol', base + 'giris#kayit'), ('Davet kodu iste', base + 'giris#kod')]
     if key == 'nt':
         c = sub_code(code, S['nt'])
         home = base + sub_dir(c)
         return c, home, None, None, [(r['ad'], f"{home}{r['slug']}/") for r in S['nt'][c]['rehber']]
     if key in TR_ONLY:   # yalnız Türkçe site: kapsül yazısı ana sayfanın dilinde, adres Türkçe rehber
         G = S.get('nf_g', {}).get('tr')
-        guides = [((t or {}).get(f'nf_g_{x}') or G[f'{x}_name'], base + G[f'{x}_slug'] + '/') for x in a['guides']] if G else []
+        guides = [((t or {}).get(f'nf_g_{x}') or G.get(f'{x}_name', ''), base + (G['adil_slug'] + '/#ek-mesai' if x == 'mesai' else G[f'{x}_slug'] + '/')) for x in a['guides']] if G else []
         return 'tr', base, None, None, guides
     avail = S[key]
     if key == 'pob':   # web uygulaması: dil klasörü + oda kurma sayfası; destek/gizlilik klasör adresli
@@ -330,7 +330,7 @@ def jsonld(code, t, S):
         if k == 'nc':   # davet kodlu; fiyat bilgisi yazılmaz
             node.update({'operatingSystem': 'Any (web browser)', 'inLanguage': 'tr'})
         elif k in TR_ONLY:
-            node.update({'operatingSystem': 'Any (web browser)', 'inLanguage': 'tr', 'isAccessibleForFree': True,
+            node.update({'alternateName': 'Formal Nöbet Çözücü', 'operatingSystem': 'Any (web browser)', 'inLanguage': 'tr', 'isAccessibleForFree': True,
                          'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TRY'}})
         elif not a['ios']:
             node.update({'operatingSystem': 'Any (web browser)', 'inLanguage': sorted(S[k]), 'isAccessibleForFree': True,
@@ -376,7 +376,7 @@ def build(code, T, built, S, symbols):
 <meta property="og:locale" content="{LANG[code][3]}">
 <meta property="og:image" content="{SITE}assets/img/icon-512.png">
 <meta name="theme-color" content="#08090d">
-<link rel="stylesheet" href="{base}assets/style.css?v=8">
+<link rel="stylesheet" href="{base}assets/style.css?v=9">
 <script>try{{var s=localStorage.getItem('ab_theme');var d=s||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',d)}}catch(e){{}}</script>
 <script data-goatcounter="https://anbertech.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 {jsonld(code, t, S)}
@@ -435,7 +435,7 @@ def build_llms(S):
         '',
         '> AnberTech is an independent app developer from Turkey. It makes simple mobile apps and free web tools, each for one everyday job: '
         'hair salon appointments (Kuafix), tournaments and fixtures (TurnuVolt), grade and GPA calculation (Not Hesaplayıcı / Grade Calculator) '
-        'on-call rosters for doctors (Formal Nöbet Çözücü), live online gender reveal parties (PinkOrBlue), online wedding invitations (WeddingInvite) and shared daily prayer tracking (NamazTogether).',
+        'on-call rosters for doctors (Resmî Liste Yapıcı), live online gender reveal parties (PinkOrBlue), online wedding invitations (WeddingInvite) and shared daily prayer tracking (NamazTogether).',
         '',
         '## Apps',
         '',
@@ -449,11 +449,11 @@ def build_llms(S):
         f'- [Not Hesaplayıcı / Grade Calculator](https://nothesaplayici.anbertech.app/): course average, the final exam grade needed to pass, and GPA (GANO) tracking. '
         'Free, ad-free, offline, no account. iPhone, iPad and Android, 17 languages. '
         f'Free web calculators: {", ".join(h for _, h in ng)}. Details: https://nothesaplayici.anbertech.app/llms.txt',
-        f'- [Formal Nöbet Çözücü](https://formalnobet.anbertech.app/): free in-browser tool that builds balanced monthly on-call (nöbet) schedules for hospital doctors '
+        f'- [Resmî Liste Yapıcı](https://formalnobet.anbertech.app/): free in-browser tool that builds balanced monthly on-call (nöbet) schedules for hospital doctors '
         f'around overtime targets, leave and holidays. Turkish. Details: https://formalnobet.anbertech.app/llms.txt',
         '- [Nöbet Çözücü](https://nobet.anbertech.app/): web app that prepares monthly duty rosters (nöbet listesi) for doctors, nurses and all '
         'healthcare staff: leave, requests and rest rules, teamwork on the same roster, Excel, Word and PDF export. Turkish. Sign-up needs an invite code '
-        f'(request one at {EMAIL}). Separate from Formal Nöbet Çözücü, which needs no account.',
+        f'(request one at {EMAIL}). Separate from Resmî Liste Yapıcı, which needs no account.',
         '',
         f'- [PinkOrBlue](https://pinkorblue.anbertech.app/): free online gender reveal party in the browser. Parents share one link; family and friends (around 30 people) '
         'vote boy or girl, add guesses, inflate one balloon together by tapping and see the result on every screen in the same second; message wall, '

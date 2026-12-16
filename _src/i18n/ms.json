@@ -1,6 +1,6 @@
 {
  "title": "AnberTech",
- "meta_desc": "Aplikasi AnberTech: Kuafix untuk temu janji salun, TurnuVolt untuk kejohanan, Grade Calculator untuk markah dan PNGK, Formal Nöbet Çözücü untuk jadual doktor dan PinkOrBlue untuk gender reveal dalam talian.",
+ "meta_desc": "Aplikasi AnberTech: Kuafix untuk temu janji salun, TurnuVolt untuk kejohanan, Grade Calculator untuk markah dan PNGK, Resmî Liste Yapıcı untuk jadual doktor dan PinkOrBlue untuk gender reveal dalam talian.",
  "h1_a": "Aplikasi ringkas.",
  "h1_b": "Kerja yang jelas.",
  "lead": "AnberTech ialah pembangun bebas dari Turki. Setiap aplikasi melakukan satu kerja dengan baik: temu janji, kejohanan, markah, jadual atas panggilan dan majlis gender reveal.",
@@ -24,6 +24,7 @@
  "nf_open": "Buka alat",
  "nf_g_liste": "Menyusun jadual atas panggilan",
  "nf_g_adil": "Agihan atas panggilan yang adil",
+ "nf_g_mesai": "Pengiraan kerja lebih masa",
  "about_h2": "Tentang AnberTech",
  "about_p": "AnberTech membina aplikasi mudah alih dan alat web yang menyelesaikan masalah harian dengan ringkas. Aplikasinya tersedia di App Store dan Google Play, dan setiap satu mempunyai laman sendiri dengan alat web percuma dan panduan.",
  "faq_h2": "Soalan lazim",
@@ -31,19 +32,19 @@
  "faq": [
   [
    "Adakah aplikasi AnberTech percuma?",
-   "Grade Calculator dan Formal Nöbet Çözücü percuma. TurnuVolt dibeli sekali. Kuafix percuma dimuat turun dan percuma untuk pelanggan; panel pendandan rambut memerlukan langganan Premium selepas percubaan percuma 1 bulan. PinkOrBlue juga percuma, tanpa aplikasi dan tanpa daftar."
+   "Grade Calculator dan Resmî Liste Yapıcı percuma. TurnuVolt dibeli sekali. Kuafix percuma dimuat turun dan percuma untuk pelanggan; panel pendandan rambut memerlukan langganan Premium selepas percubaan percuma 1 bulan. PinkOrBlue juga percuma, tanpa aplikasi dan tanpa daftar."
   ],
   [
    "Apakah fungsi setiap aplikasi?",
-   "Kuafix untuk temu janji di salun rambut dan kedai gunting, TurnuVolt membuat jadual kejohanan dan liga untuk sebarang permainan, Grade Calculator mengira purata, markah peperiksaan akhir yang diperlukan dan PNGK, dan Formal Nöbet Çözücü menyusun jadual atas panggilan bulanan doktor. PinkOrBlue untuk majlis gender reveal dalam talian: semua mengundi perempuan atau lelaki, meniup belon bersama dan melihat keputusan pada saat yang sama."
+   "Kuafix untuk temu janji di salun rambut dan kedai gunting, TurnuVolt membuat jadual kejohanan dan liga untuk sebarang permainan, Grade Calculator mengira purata, markah peperiksaan akhir yang diperlukan dan PNGK, dan Resmî Liste Yapıcı menyusun jadual atas panggilan bulanan doktor. PinkOrBlue untuk majlis gender reveal dalam talian: semua mengundi perempuan atau lelaki, meniup belon bersama dan melihat keputusan pada saat yang sama."
   ],
   [
    "Bolehkah saya mencubanya tanpa memasang?",
-   "Boleh. Laman TurnuVolt ada penjana jadual perlawanan percuma, dan laman Grade Calculator ada kalkulator percuma untuk markah akhir, purata dan PNGK. Formal Nöbet Çözücü memang berjalan dalam pelayar. PinkOrBlue juga berjalan dalam pelayar dengan satu pautan."
+   "Boleh. Laman TurnuVolt ada penjana jadual perlawanan percuma, dan laman Grade Calculator ada kalkulator percuma untuk markah akhir, purata dan PNGK. Resmî Liste Yapıcı memang berjalan dalam pelayar. PinkOrBlue juga berjalan dalam pelayar dengan satu pautan."
   ],
   [
    "Dalam bahasa apakah ia tersedia?",
-   "TurnuVolt tersedia dalam 33 bahasa dan Grade Calculator dalam 17 bahasa. Kuafix dan Formal Nöbet Çözücü dalam bahasa Turki. PinkOrBlue tersedia dalam 15 bahasa."
+   "TurnuVolt tersedia dalam 33 bahasa dan Grade Calculator dalam 17 bahasa. Kuafix dan Resmî Liste Yapıcı dalam bahasa Turki. PinkOrBlue tersedia dalam 15 bahasa."
   ],
   [
    "Bagaimana untuk menghubungi anda?",

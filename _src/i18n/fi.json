@@ -1,6 +1,6 @@
 {
  "title": "AnberTech",
- "meta_desc": "AnberTechin sovellukset: Kuafix kampaamoaikoihin, TurnuVolt turnauksiin, Grade Calculator arvosanoihin, Formal Nöbet Çözücü lääkärien päivystyksiin ja PinkOrBlue online gender reveal -juhliin.",
+ "meta_desc": "AnberTechin sovellukset: Kuafix kampaamoaikoihin, TurnuVolt turnauksiin, Grade Calculator arvosanoihin, Resmî Liste Yapıcı lääkärien päivystyksiin ja PinkOrBlue online gender reveal -juhliin.",
  "h1_a": "Yksinkertaisia sovelluksia.",
  "h1_b": "Selkeitä tehtäviä.",
  "lead": "AnberTech on itsenäinen kehittäjä Turkista. Jokainen sovellus tekee yhden asian hyvin: ajanvaraukset, turnaukset, arvosanat, päivystykset ja gender reveal -juhlat.",
@@ -24,6 +24,7 @@
  "nf_open": "Avaa työkalu",
  "nf_g_liste": "Päivystyslistan laatiminen",
  "nf_g_adil": "Päivystysten reilu jako",
+ "nf_g_mesai": "Ylitöiden laskenta",
  "about_h2": "Tietoa AnberTechistä",
  "about_p": "AnberTech tekee mobiilisovelluksia ja verkkotyökaluja, jotka ratkaisevat arjen ongelman yksinkertaisesti. Sovellukset ovat App Storessa ja Google Playssa, ja jokaisella on oma sivusto ilmaisine verkkotyökaluineen ja oppaineen.",
  "faq_h2": "Usein kysytyt kysymykset",
@@ -31,19 +32,19 @@
  "faq": [
   [
    "Ovatko AnberTechin sovellukset ilmaisia?",
-   "Grade Calculator ja Formal Nöbet Çözücü ovat ilmaisia. TurnuVolt on kertaostos. Kuafixin lataaminen on ilmaista ja se on asiakkaille ilmainen; kampaajan paneeli vaatii Premium-tilauksen kuukauden ilmaisen kokeilun jälkeen. Myös PinkOrBlue on ilmainen, ilman sovellusta ja rekisteröitymistä."
+   "Grade Calculator ja Resmî Liste Yapıcı ovat ilmaisia. TurnuVolt on kertaostos. Kuafixin lataaminen on ilmaista ja se on asiakkaille ilmainen; kampaajan paneeli vaatii Premium-tilauksen kuukauden ilmaisen kokeilun jälkeen. Myös PinkOrBlue on ilmainen, ilman sovellusta ja rekisteröitymistä."
   ],
   [
    "Mihin mikin sovellus on tarkoitettu?",
-   "Kuafix on kampaamo- ja parturiaikoja varten, TurnuVolt laatii turnaus- ja sarjaohjelmat mihin tahansa peliin, Grade Calculator laskee keskiarvosi, loppukokeessa tarvittavan arvosanan ja GPA:si, ja Formal Nöbet Çözücü laatii lääkäreiden kuukausittaiset päivystyslistat. PinkOrBlue on online gender reveal -juhliin: kaikki äänestävät tyttöä tai poikaa, puhaltavat ilmapallon yhdessä ja näkevät tuloksen samalla sekunnilla."
+   "Kuafix on kampaamo- ja parturiaikoja varten, TurnuVolt laatii turnaus- ja sarjaohjelmat mihin tahansa peliin, Grade Calculator laskee keskiarvosi, loppukokeessa tarvittavan arvosanan ja GPA:si, ja Resmî Liste Yapıcı laatii lääkäreiden kuukausittaiset päivystyslistat. PinkOrBlue on online gender reveal -juhliin: kaikki äänestävät tyttöä tai poikaa, puhaltavat ilmapallon yhdessä ja näkevät tuloksen samalla sekunnilla."
   ],
   [
    "Voinko kokeilla niitä asentamatta?",
-   "Kyllä. TurnuVoltin sivustolla on ilmainen otteluohjelmageneraattori ja Grade Calculatorin sivustolla ilmaiset laskurit loppuarvosanalle, keskiarvolle ja GPA:lle. Formal Nöbet Çözücü toimii joka tapauksessa selaimessa. Myös PinkOrBlue toimii selaimessa yhdellä linkillä."
+   "Kyllä. TurnuVoltin sivustolla on ilmainen otteluohjelmageneraattori ja Grade Calculatorin sivustolla ilmaiset laskurit loppuarvosanalle, keskiarvolle ja GPA:lle. Resmî Liste Yapıcı toimii joka tapauksessa selaimessa. Myös PinkOrBlue toimii selaimessa yhdellä linkillä."
   ],
   [
    "Millä kielillä ne ovat saatavilla?",
-   "TurnuVolt on saatavilla 33 kielellä ja Grade Calculator 17 kielellä. Kuafix ja Formal Nöbet Çözücü ovat turkinkielisiä. PinkOrBlue on saatavilla 15 kielellä."
+   "TurnuVolt on saatavilla 33 kielellä ja Grade Calculator 17 kielellä. Kuafix ja Resmî Liste Yapıcı ovat turkinkielisiä. PinkOrBlue on saatavilla 15 kielellä."
   ],
   [
    "Miten saan yhteyden?",

@@ -1,6 +1,6 @@
 {
  "title": "AnberTech",
- "meta_desc": "Les applis d’AnberTech : Kuafix pour les coiffeurs, TurnuVolt pour les tournois, Calculateur de notes pour les moyennes, Formal Nöbet Çözücü pour les gardes et PinkOrBlue, un gender reveal en ligne.",
+ "meta_desc": "Les applis d’AnberTech : Kuafix pour les coiffeurs, TurnuVolt pour les tournois, Calculateur de notes pour les moyennes, Resmî Liste Yapıcı pour les gardes et PinkOrBlue, un gender reveal en ligne.",
  "h1_a": "Des applis simples.",
  "h1_b": "Un travail clair.",
  "lead": "AnberTech est un développeur indépendant basé en Turquie. Chaque appli fait bien une seule chose : rendez-vous, tournois, notes, plannings de garde et gender reveals.",
@@ -24,6 +24,7 @@
  "nf_open": "Ouvrir l’outil",
  "nf_g_liste": "Faire un planning de gardes",
  "nf_g_adil": "Répartition équitable des gardes",
+ "nf_g_mesai": "Calcul des heures supplémentaires",
  "about_h2": "À propos d’AnberTech",
  "about_p": "AnberTech crée des applications mobiles et des outils web qui apportent une solution simple à un problème du quotidien. Les applis sont publiées sur l’App Store et Google Play, et chacune a son propre site avec des outils web gratuits et des guides.",
  "faq_h2": "Questions fréquentes",
@@ -31,19 +32,19 @@
  "faq": [
   [
    "Les applis d’AnberTech sont-elles gratuites ?",
-   "Calculateur de notes et Formal Nöbet Çözücü sont gratuits. TurnuVolt est un achat unique. Kuafix se télécharge gratuitement et reste gratuit pour les clients ; l’espace coiffeur nécessite un abonnement Premium après un mois d’essai gratuit. PinkOrBlue est gratuit lui aussi, sans appli ni inscription."
+   "Calculateur de notes et Resmî Liste Yapıcı sont gratuits. TurnuVolt est un achat unique. Kuafix se télécharge gratuitement et reste gratuit pour les clients ; l’espace coiffeur nécessite un abonnement Premium après un mois d’essai gratuit. PinkOrBlue est gratuit lui aussi, sans appli ni inscription."
   ],
   [
    "À quoi sert chaque appli ?",
-   "Kuafix sert aux rendez-vous chez le coiffeur et le barbier, TurnuVolt crée des calendriers de tournois et de championnats pour tous les jeux, Calculateur de notes calcule ta moyenne, la note nécessaire à l’examen final et ton GPA, et Formal Nöbet Çözücü établit les plannings de garde mensuels des médecins. PinkOrBlue sert à organiser un gender reveal en ligne : tout le monde vote fille ou garçon, gonfle le ballon ensemble et découvre le résultat à la même seconde."
+   "Kuafix sert aux rendez-vous chez le coiffeur et le barbier, TurnuVolt crée des calendriers de tournois et de championnats pour tous les jeux, Calculateur de notes calcule ta moyenne, la note nécessaire à l’examen final et ton GPA, et Resmî Liste Yapıcı établit les plannings de garde mensuels des médecins. PinkOrBlue sert à organiser un gender reveal en ligne : tout le monde vote fille ou garçon, gonfle le ballon ensemble et découvre le résultat à la même seconde."
   ],
   [
    "Puis-je les essayer sans installation ?",
-   "Oui. Le site de TurnuVolt propose un générateur de calendrier gratuit, et celui de Calculateur de notes des calculateurs gratuits de note finale, de moyenne et de GPA. Formal Nöbet Çözücü fonctionne de toute façon dans le navigateur. PinkOrBlue fonctionne lui aussi dans le navigateur, avec un seul lien."
+   "Oui. Le site de TurnuVolt propose un générateur de calendrier gratuit, et celui de Calculateur de notes des calculateurs gratuits de note finale, de moyenne et de GPA. Resmî Liste Yapıcı fonctionne de toute façon dans le navigateur. PinkOrBlue fonctionne lui aussi dans le navigateur, avec un seul lien."
   ],
   [
    "Dans quelles langues sont-elles disponibles ?",
-   "TurnuVolt est disponible en 33 langues et Calculateur de notes en 17. Kuafix et Formal Nöbet Çözücü sont en turc. PinkOrBlue est disponible en 15 langues."
+   "TurnuVolt est disponible en 33 langues et Calculateur de notes en 17. Kuafix et Resmî Liste Yapıcı sont en turc. PinkOrBlue est disponible en 15 langues."
   ],
   [
    "Comment vous contacter ?",

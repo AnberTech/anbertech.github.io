@@ -1,6 +1,6 @@
 {
  "title": "AnberTech",
- "meta_desc": "Aplikasi AnberTech: Kuafix untuk janji temu salon, TurnuVolt untuk turnamen, Kalkulator Nilai untuk nilai dan IPK, Formal Nöbet Çözücü untuk jadwal jaga dokter, dan PinkOrBlue untuk gender reveal online.",
+ "meta_desc": "Aplikasi AnberTech: Kuafix untuk janji temu salon, TurnuVolt untuk turnamen, Kalkulator Nilai untuk nilai dan IPK, Resmî Liste Yapıcı untuk jadwal jaga dokter, dan PinkOrBlue untuk gender reveal online.",
  "h1_a": "Aplikasi sederhana.",
  "h1_b": "Tugas yang jelas.",
  "lead": "AnberTech adalah pengembang independen dari Turki. Setiap aplikasi mengerjakan satu hal dengan baik: janji temu, turnamen, nilai, jadwal jaga, dan pesta gender reveal.",
@@ -24,6 +24,7 @@
  "nf_open": "Buka alat",
  "nf_g_liste": "Menyusun jadwal jaga",
  "nf_g_adil": "Pembagian jaga yang adil",
+ "nf_g_mesai": "Perhitungan jam lembur",
  "about_h2": "Tentang AnberTech",
  "about_p": "AnberTech membuat aplikasi seluler dan alat web yang menyelesaikan masalah sehari-hari dengan sederhana. Aplikasinya tersedia di App Store dan Google Play, dan masing-masing punya situs sendiri dengan alat web gratis dan panduan.",
  "faq_h2": "Pertanyaan umum",
@@ -31,19 +32,19 @@
  "faq": [
   [
    "Apakah aplikasi AnberTech gratis?",
-   "Kalkulator Nilai dan Formal Nöbet Çözücü gratis. TurnuVolt dibeli sekali. Kuafix gratis diunduh dan gratis untuk pelanggan; panel penata rambut memerlukan langganan Premium setelah uji coba gratis 1 bulan. PinkOrBlue juga gratis, tanpa aplikasi dan tanpa daftar."
+   "Kalkulator Nilai dan Resmî Liste Yapıcı gratis. TurnuVolt dibeli sekali. Kuafix gratis diunduh dan gratis untuk pelanggan; panel penata rambut memerlukan langganan Premium setelah uji coba gratis 1 bulan. PinkOrBlue juga gratis, tanpa aplikasi dan tanpa daftar."
   ],
   [
    "Apa fungsi setiap aplikasi?",
-   "Kuafix untuk janji temu di salon rambut dan barbershop, TurnuVolt membuat jadwal turnamen dan liga untuk permainan apa pun, Kalkulator Nilai menghitung rata-rata, nilai UAS yang dibutuhkan, dan IPK, dan Formal Nöbet Çözücü menyusun jadwal jaga bulanan dokter. PinkOrBlue untuk pesta gender reveal online: semua menebak cewek atau cowok, meniup balon bersama, dan melihat hasilnya di detik yang sama."
+   "Kuafix untuk janji temu di salon rambut dan barbershop, TurnuVolt membuat jadwal turnamen dan liga untuk permainan apa pun, Kalkulator Nilai menghitung rata-rata, nilai UAS yang dibutuhkan, dan IPK, dan Resmî Liste Yapıcı menyusun jadwal jaga bulanan dokter. PinkOrBlue untuk pesta gender reveal online: semua menebak cewek atau cowok, meniup balon bersama, dan melihat hasilnya di detik yang sama."
   ],
   [
    "Bisakah saya mencobanya tanpa memasang?",
-   "Bisa. Situs TurnuVolt punya pembuat jadwal pertandingan gratis, dan situs Kalkulator Nilai punya kalkulator gratis untuk nilai UAS, rata-rata, dan IPK. Formal Nöbet Çözücü memang berjalan di peramban. PinkOrBlue juga berjalan di peramban hanya dengan satu link."
+   "Bisa. Situs TurnuVolt punya pembuat jadwal pertandingan gratis, dan situs Kalkulator Nilai punya kalkulator gratis untuk nilai UAS, rata-rata, dan IPK. Resmî Liste Yapıcı memang berjalan di peramban. PinkOrBlue juga berjalan di peramban hanya dengan satu link."
   ],
   [
    "Tersedia dalam bahasa apa saja?",
-   "TurnuVolt tersedia dalam 33 bahasa dan Kalkulator Nilai dalam 17 bahasa. Kuafix dan Formal Nöbet Çözücü berbahasa Turki. PinkOrBlue tersedia dalam 15 bahasa."
+   "TurnuVolt tersedia dalam 33 bahasa dan Kalkulator Nilai dalam 17 bahasa. Kuafix dan Resmî Liste Yapıcı berbahasa Turki. PinkOrBlue tersedia dalam 15 bahasa."
   ],
   [
    "Bagaimana cara menghubungi kalian?",

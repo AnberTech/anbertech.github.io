@@ -1,6 +1,6 @@
 {
  "title": "AnberTech",
- "meta_desc": "Aplikace AnberTech: Kuafix pro objednávky u kadeřníků, TurnuVolt pro turnaje, Grade Calculator pro známky a GPA, Formal Nöbet Çözücü pro služby lékařů a PinkOrBlue pro online gender reveal.",
+ "meta_desc": "Aplikace AnberTech: Kuafix pro objednávky u kadeřníků, TurnuVolt pro turnaje, Grade Calculator pro známky a GPA, Resmî Liste Yapıcı pro služby lékařů a PinkOrBlue pro online gender reveal.",
  "h1_a": "Jednoduché aplikace.",
  "h1_b": "Jasná práce.",
  "lead": "AnberTech je nezávislý vývojář z Turecka. Každá aplikace dělá dobře jednu věc: objednávky, turnaje, známky, služby a gender reveal oslavy.",
@@ -24,6 +24,7 @@
  "nf_open": "Otevřít nástroj",
  "nf_g_liste": "Sestavení rozpisu služeb",
  "nf_g_adil": "Spravedlivé rozdělení služeb",
+ "nf_g_mesai": "Výpočet přesčasů",
  "about_h2": "O AnberTech",
  "about_p": "AnberTech vyvíjí mobilní aplikace a webové nástroje, které jednoduše řeší každodenní problém. Aplikace jsou v App Store a na Google Play a každá má vlastní web s bezplatnými nástroji a návody.",
  "faq_h2": "Časté otázky",
@@ -31,19 +32,19 @@
  "faq": [
   [
    "Jsou aplikace AnberTech zdarma?",
-   "Grade Calculator a Formal Nöbet Çözücü jsou zdarma. TurnuVolt je jednorázový nákup. Kuafix lze stáhnout zdarma a pro zákazníky je zdarma; panel kadeřníka po měsíční bezplatné zkoušce vyžaduje předplatné Premium. PinkOrBlue je také zdarma, bez aplikace a registrace."
+   "Grade Calculator a Resmî Liste Yapıcı jsou zdarma. TurnuVolt je jednorázový nákup. Kuafix lze stáhnout zdarma a pro zákazníky je zdarma; panel kadeřníka po měsíční bezplatné zkoušce vyžaduje předplatné Premium. PinkOrBlue je také zdarma, bez aplikace a registrace."
   ],
   [
    "K čemu která aplikace slouží?",
-   "Kuafix slouží k objednávkám u kadeřníků a barberů, TurnuVolt vytváří rozpisy turnajů a lig pro jakoukoli hru, Grade Calculator počítá průměr, potřebnou známku u závěrečné zkoušky a GPA a Formal Nöbet Çözücü sestavuje měsíční rozpisy služeb lékařů. PinkOrBlue slouží k online gender reveal party: hosté hlasují holka nebo kluk, společně nafouknou balónek a výsledek uvidí všichni ve stejnou vteřinu."
+   "Kuafix slouží k objednávkám u kadeřníků a barberů, TurnuVolt vytváří rozpisy turnajů a lig pro jakoukoli hru, Grade Calculator počítá průměr, potřebnou známku u závěrečné zkoušky a GPA a Resmî Liste Yapıcı sestavuje měsíční rozpisy služeb lékařů. PinkOrBlue slouží k online gender reveal party: hosté hlasují holka nebo kluk, společně nafouknou balónek a výsledek uvidí všichni ve stejnou vteřinu."
   ],
   [
    "Mohu je vyzkoušet bez instalace?",
-   "Ano. Web TurnuVolt nabízí bezplatný generátor rozpisu zápasů a web Grade Calculator bezplatné kalkulačky závěrečné známky, průměru a GPA. Formal Nöbet Çözücü běží přímo v prohlížeči. Také PinkOrBlue běží v prohlížeči přes jediný odkaz."
+   "Ano. Web TurnuVolt nabízí bezplatný generátor rozpisu zápasů a web Grade Calculator bezplatné kalkulačky závěrečné známky, průměru a GPA. Resmî Liste Yapıcı běží přímo v prohlížeči. Také PinkOrBlue běží v prohlížeči přes jediný odkaz."
   ],
   [
    "V jakých jazycích jsou dostupné?",
-   "TurnuVolt je dostupný v 33 jazycích a Grade Calculator v 17. Kuafix a Formal Nöbet Çözücü jsou v turečtině. PinkOrBlue je dostupný v 15 jazycích."
+   "TurnuVolt je dostupný v 33 jazycích a Grade Calculator v 17. Kuafix a Resmî Liste Yapıcı jsou v turečtině. PinkOrBlue je dostupný v 15 jazycích."
   ],
   [
    "Jak vás mohu kontaktovat?",

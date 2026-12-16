@@ -62,8 +62,8 @@
 .card:has(.ico-turnuvolt){--g1:var(--svg-calendar);--g2:var(--svg-table);--g3:var(--svg-bracket)}
 .card:has(.ico-nothesaplayici){--g1:var(--svg-cap);--g2:var(--svg-calc);--g3:var(--svg-chart)}
 .card:has(.ico-is){--g1:var(--svg-mail);--g2:var(--svg-heart);--g3:var(--svg-vote)}
-.card:has(.ico-nobet){--g1:var(--svg-calendar);--g2:var(--svg-balance);--g3:var(--svg-list)}
-.card:has(.ico-nc){--g1:var(--svg-people);--g2:var(--svg-mail)}
+.card:has(.ico-nobet){--g1:var(--svg-calendar);--g2:var(--svg-balance);--g3:var(--svg-calc)}
+.card:has(.ico-nc){--g1:var(--svg-people);--g2:var(--svg-vote);--g3:var(--svg-mail)}
 .card:has(.ico-nt){--g1:var(--svg-people);--g2:var(--svg-vote);--g3:var(--svg-calendar)}
 .card:has(.ico-sence){--g1:var(--svg-vote);--g2:var(--svg-list);--g3:var(--svg-lock)}
 /* AnberTech · shared layout for all locales */
