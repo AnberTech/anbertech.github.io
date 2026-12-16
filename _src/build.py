@@ -20,7 +20,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
 SIBLINGS = os.path.dirname(ROOT)
-SITE = 'https://anbertech.github.io/'
+SITE = 'https://anbertech.app/'   # kendi alan adı (16.12.2026)
 ORG = SITE + '#org'
 EMAIL = 'destek.anbertech@gmail.com'
 

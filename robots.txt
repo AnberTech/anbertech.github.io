@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /_src/
 
-Sitemap: https://anbertech.github.io/sitemap.xml
+Sitemap: https://anbertech.app/sitemap.xml
 Sitemap: https://turnuvolt.anbertech.app/sitemap.xml
 Sitemap: https://kuafix.anbertech.app/sitemap.xml
 Sitemap: https://nothesaplayici.anbertech.app/sitemap.xml
