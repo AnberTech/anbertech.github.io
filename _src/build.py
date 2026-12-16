@@ -370,7 +370,7 @@ def build(code, T, built, S, symbols):
 <link rel="icon" type="image/png" href="{base}assets/img/favicon.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <meta property="og:title" content="{e(t["title"])}">
-<meta property="og:description" content="&#8206;">
+<meta property="og:description" content="{e("Günlük işler için sade uygulamalar." if code == "tr" else t["h1_a"] + " " + t["h1_b"])}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
 <meta property="og:locale" content="{LANG[code][3]}">
