@@ -316,7 +316,7 @@ def card(key, i, code, t, S, base):
 
 
 def jsonld(code, t, S):
-    graph = [{'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'email': EMAIL,
+    graph = [{'@type': 'Organization', '@id': ORG, 'name': 'AnberTech', 'url': SITE, 'email': EMAIL, 'sameAs': ['https://apps.apple.com/developer/id1811127694', 'https://play.google.com/store/apps/dev?id=8544528764901482268', 'https://github.com/AnberTech', 'https://alternativeto.net/user/anbertech/'],
               'logo': SITE + 'assets/img/icon-512.png', 'description': t['lead'],
               'owns': [{'@id': APPS[k]['url'] + '#app'} for k in ORDER if code not in HIDE.get(k, ()) and not APPS[k].get('soon')]}]
     for k in ORDER:
