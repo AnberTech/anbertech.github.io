@@ -11,6 +11,7 @@ Kullanım (depo kökünden):  python3 _src/build.py
 .nojekyll olduğu için _src de yayınlanır; içinde gizli bilgi bulunmaz.
 """
 import datetime
+import subprocess
 import html
 import json
 import os
@@ -416,12 +417,29 @@ def build(code, T, built, S, symbols):
     write(os.path.join(ROOT, sub_dir(code), 'index.html'), page)
 
 
+def lastmod(rel):
+    """Sayfanın gerçek son değişiklik tarihi (derleme tarihi değil): commit'lenmemiş değişiklik varsa bugün, yoksa son commit günü."""
+    p = os.path.join(ROOT, rel)
+    try:
+        if not subprocess.run(['git', 'status', '--porcelain', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip():
+            d = subprocess.run(['git', 'log', '-1', '--format=%cs', '--', p], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+            if d:
+                return d
+    except OSError:
+        pass
+    return datetime.date.today().isoformat()
+
+
+def lastmod_url(u, kok):
+    k = u[len(kok):]
+    return lastmod(k + 'index.html' if not k or k.endswith('/') else k)
+
+
 def build_sitemap(built):
-    today = datetime.date.today().isoformat()
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for c in built:
-        out.append(f'  <url><loc>{home_url(c)}</loc><lastmod>{today}</lastmod><priority>1.0</priority>')
+        out.append(f'  <url><loc>{home_url(c)}</loc><lastmod>{lastmod_url(home_url(c), SITE)}</lastmod><priority>1.0</priority>')
         out += [f'    <xhtml:link rel="alternate" hreflang="{c2}" href="{home_url(c2)}" />' for c2 in built]
         out.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{home_url("en")}" />')
         out.append('  </url>')
