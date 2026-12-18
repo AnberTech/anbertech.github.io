@@ -141,7 +141,7 @@ APPS = {
            'txt': 'Doktorlar, hemşireler ve tüm sağlık çalışanları için aylık nöbet listesi hazırlar: izinleri, istekleri ve dinlenme '
                   'kurallarını hesaba katar, ekip aynı liste üzerinde birlikte çalışır; Excel, Word ve PDF olarak indirilir. Davet koduyla kayıt olunur.'},
 }
-ORDER = ('kfx', 'pob', 'tv', 'nh', 'is', 'nc', 'nf', 'nt', 'sc')
+ORDER = ('kfx', 'sc', 'nh', 'tv', 'pob', 'nt', 'nc', 'nf', 'is')
 # Tek dilli (Türkçe) web sayfaları: kart doğrudan sayfayı açar, destek/gizlilik bağlantısı yok
 TR_ONLY = ('nf',)
 # PinkOrBlue bu dillerde gösterilmez (doğum öncesi cinsiyet açıklaması Hindistan ve Çin'de yasal olarak kısıtlı)
